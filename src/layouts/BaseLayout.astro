@@ -20,7 +20,8 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/tools/pack-calculator', label: 'Pack Calculator' },
+  { href: '/tools/pack-calculator', label: 'Pack & Pre-Charge' },
+  { href: '/tools/soc-ocv-derating', label: 'SOC-OCV & Derating' },
   { href: '/standards', label: 'Standards & Audit' },
 ];
 ---
@@ -108,6 +109,7 @@ const navLinks = [
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tools &amp; Resources</p>
             <ul class="mt-2.5 space-y-1.5 text-sm text-slate-600">
               <li><a href="/tools/pack-calculator" class="hover:text-blue-700">BMS Pack &amp; Pre-Charge Calculator</a></li>
+              <li><a href="/tools/soc-ocv-derating" class="hover:text-blue-700">SOC–OCV &amp; Temperature Derating Tool</a></li>
               <li><a href="/standards" class="hover:text-blue-700">UL 1973 / IEC 62619 &amp; EU Battery Law Hub</a></li>
             </ul>
           </div>

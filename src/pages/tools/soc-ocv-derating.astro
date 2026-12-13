@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SocOcvTool from '../../components/SocOcvTool';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PackLogic Lab SOC-OCV Curve & Temperature Derating Tool',
+  url: 'https://packlogiclab.com/tools/soc-ocv-derating',
+  applicationCategory: 'EngineeringApplication',
+  operatingSystem: 'Web',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description:
+    'Free online SOC to OCV voltage lookup and -30°C to +65°C BMS charge/discharge temperature derating calculator comparing LFP (LiFePO4), NMC, and Sodium-Ion batteries.',
+};
+---
+
+<BaseLayout
+  title="LFP / NMC / Sodium-Ion SOC–OCV Chart & Temperature Derating Tool — PackLogic Lab"
+  description="Interactive battery SOC-OCV lookup table, ±15 mV LFP flat-plateau ambiguity analyzer, and -30°C to +65°C charge/discharge C-rate derating calculator for LFP, NMC, and Sodium-Ion."
+  canonicalPath="/tools/soc-ocv-derating"
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+          Free Engineering Tool · v1.0
+        </span>
+        <h1 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          SOC–OCV Curve &amp; Temperature Derating Reference Tool
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Compare rested 25°C open-circuit voltage curves for <strong>LiFePO4 (LFP)</strong>, <strong>NMC/NCA</strong>, and <strong>Sodium-Ion (SIB)</strong>, quantify LFP flat-plateau SOC estimation error, and size BMS cold/hot charge &amp; discharge current limits (CCL/DCL).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <SocOcvTool client:load />
+  </section>
+
+  <!-- Static SEO Engineering Guides -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="space-y-8 lg:col-span-8">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">
+            1. Why Voltage-Only SOC Fails on LiFePO4 (And How a Real BMS Solves It)
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Between roughly 20% and 85% SOC, an LFP cell's rested open-circuit voltage shifts by only ~60–80 mV total (roughly 3.25 V to 3.33 V). Because real-world cells exhibit 10–25 mV of charge/discharge hysteresis plus ADC tolerance and slow relaxation, reading 3.30 V on a rested LFP cell can legitimately represent anywhere from ~35% to ~65% SOC.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Production BMS architectures therefore rely on <strong>precision shunt Coulomb counting (Ah integration)</strong> across the flat plateau, anchored by periodic <strong>100% SOC recalibration</strong> whenever the pack reaches top-of-charge absorption (≥ 3.45 V/cell with low tail current) and completes top balancing.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">
+            2. Sub-Zero Charging, Lithium Plating, and Cell Heating Strategy
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Charging graphite-anode LFP or NMC cells at or below <strong>0°C (32°F)</strong> slows lithium-ion intercalation kinetics until metallic lithium plates onto the anode surface instead of intercalating. This permanently consumes active lithium and can grow dendrites that pierce the separator.
+          </p>
+          <ul class="mt-3 list-disc pl-5 space-y-1.5 text-sm text-slate-600">
+            <li><strong>Hard BMS Low-Temp Cutoff:</strong> Enforce <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">CCL = 0 A</code> below 0°C (or +2°C safety margin) based on the <em>coldest</em> cell NTC sensor, not the average pack temperature.</li>
+            <li><strong>Stepped Cold Ramp:</strong> Between 0°C and 15°C, step charge current up gradually (0.1C → 0.25C → 0.5C) rather than jumping straight to full rate.</li>
+            <li><strong>Sodium-Ion Cold Advantage:</strong> Hard-carbon Sodium-Ion cells avoid graphite lithium plating and retain charging capability down to -20°C, making them attractive for unheated off-grid telecom and arctic backup cabinets — provided your inverter supports SIB's wider DC voltage swing.</li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="space-y-6 lg:col-span-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600">
+            Companion Tool
+          </span>
+          <h3 class="mt-1.5 text-base font-bold text-slate-900">
+            Need Fuse, AWG Cable &amp; Pre-Charge Sizing?
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600">
+            Take your series count and chemistry over to our 3-in-1 Pack Architecture, Overcurrent Protection &amp; Pre-Charge Resistor calculator.
+          </p>
+          <a
+            href="/tools/pack-calculator"
+            class="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+          >
+            Open Pack &amp; Pre-Charge Calculator &rarr;
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-6">
+          <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
+            Phase 2 · Coming Next
+          </span>
+          <h3 class="mt-3 text-base font-bold text-slate-900">
+            Auditing Supplier BMS Safety &amp; Cold-Weather Claims?
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-700">
+            Preview our upcoming <strong>UL 1973 vs. IEC 62619</strong> Buyer Spec Audit Checklist and <strong>EU Battery Passport SOH</strong> compliance guides.
+          </p>
+          <a
+            href="/standards"
+            class="mt-4 inline-flex items-center text-xs font-semibold text-blue-700 hover:text-blue-900"
+          >
+            Explore Standards &amp; Audit Hub &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
