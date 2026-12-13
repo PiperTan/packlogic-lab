@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SYSTEM_PRESETS } from '../lib/presets';
+---
+
+<BaseLayout
+  title="PackLogic Lab — BMS & Battery System Engineering Calculators"
+  description="Engineering-grade battery system calculators and global safety compliance guides for ESS integrators, battery pack builders, and technical buyers."
+  canonicalPath="/"
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+          Free Engineering Bench · LFP / NMC / Sodium-Ion
+        </span>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+          Battery system math, done like a BMS engineer.
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+          Engineering-grade calculators for pack voltage windows, DC fuse &amp; AWG/mm² cable sizing, and worst-case pre-charge resistor pulse energy — paired with plain-English international battery compliance guides.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="/tools/pack-calculator"
+            class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 transition-colors"
+          >
+            Open Pack &amp; Pre-Charge Calculator
+          </a>
+          <a
+            href="/standards"
+            class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+          >
+            Explore UL 1973 / IEC 62619 Hub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Quick-Start System Presets</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Jump straight into the calculator with realistic LV off-grid or HV BESS cluster defaults.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {SYSTEM_PRESETS.map((preset) => (
+        <a
+          href={`/tools/pack-calculator?preset=${preset.id}`}
+          class="group rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-blue-400 hover:shadow-sm"
+        >
+          <span class="inline-block rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-700">
+            {preset.badge}
+          </span>
+          <h3 class="mt-2.5 text-sm font-bold text-slate-900 group-hover:text-blue-700">
+            {preset.label}
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">
+            {preset.summary}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+          Phase 1 · Live Now
+        </span>
+        <h2 class="mt-2 text-xl font-bold text-slate-900">
+          BMS Pack, Protection &amp; Pre-Charge Calculator
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Replace fragile spreadsheets with a single engineering bench. Computes OVP/UVP and balance thresholds, cell-only IR drop and Joule loss, 125%-duty DC fuses, dual AWG/mm² copper conductors, and exact RC pre-charge pulse energy with automatic safety warnings.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-700">
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0"></span>
+            <span>LFP, NMC/NCA, Sodium-Ion, and custom voltage thresholds</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0"></span>
+            <span>E12 standard pre-charge resistor selection with inrush conflict alerts</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0"></span>
+            <span>One-click copyable engineering spec summary for RFQs and emails</span>
+          </li>
+        </ul>
+        <div class="mt-6">
+          <a href="/tools/pack-calculator" class="text-sm font-semibold text-blue-600 hover:text-blue-800">
+            Launch calculator &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-900 p-6 sm:p-8 text-slate-100">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
+          Phase 2 · Compliance &amp; Technical Buyer Hub
+        </span>
+        <h2 class="mt-2 text-xl font-bold text-white">
+          International Battery Standards, Translated Into Buyer Checklists
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Sourcing packs or ESS hardware from overseas factories? Most small integrators struggle to interpret dense standards or verify whether a supplier's test report actually matches the shipped BMS and cells.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-200">
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+            <span>UL 1973 vs. IEC 62619 Buyer's Spec Audit Checklist</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+            <span>EU Battery Regulation (2026–2027) SOH &amp; BMS Data Readiness Guide</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+            <span>Independent Remote Spec &amp; Compliance Document Review</span>
+          </li>
+        </ul>
+        <div class="mt-6">
+          <a href="/standards" class="text-sm font-semibold text-blue-400 hover:text-blue-300">
+            Preview Standards Hub &amp; Join Waitlist &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

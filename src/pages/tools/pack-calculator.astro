@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackCalculator from '../../components/PackCalculator';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PackLogic Lab BMS Pack, Protection & Pre-Charge Calculator',
+  url: 'https://packlogiclab.com/tools/pack-calculator',
+  applicationCategory: 'EngineeringApplication',
+  operatingSystem: 'Web',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description:
+    'Free online BMS battery pack architecture, OVP/UVP voltage window, DC fuse & AWG/mm² cable sizing, and RC pre-charge resistor pulse energy calculator for LFP, NMC, and Sodium-Ion systems.',
+};
+---
+
+<BaseLayout
+  title="BMS Pack, Fuse & Pre-Charge Resistor Calculator (LFP / NMC / Sodium-Ion) — PackLogic Lab"
+  description="Calculate battery pack voltage windows (OVP, UVP, balance start), 125%-duty DC fuses, AWG & mm² copper wire sizes, and exact RC pre-charge resistor pulse energy in Joules."
+  canonicalPath="/tools/pack-calculator"
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+          Free Engineering Tool · v1.0
+        </span>
+        <h1 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          BMS Pack Architecture, Protection &amp; Pre-Charge Calculator
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Size series/parallel strings (12V off-grid to 1500V utility BESS), verify OVP/UVP and balance voltage windows, pick DC fuses and AWG/mm² conductors, and calculate worst-case pre-charge resistor pulse energy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <PackCalculator client:load />
+  </section>
+
+  <!-- Static SEO Engineering Reference Sections -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="space-y-8 lg:col-span-8">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">
+            1. Pack Voltage Windows &amp; BMS Threshold Logic (LFP vs. NMC vs. Sodium-Ion)
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            A common field failure in DIY and small commercial ESS deployments is confusing a cell's <strong>absolute datasheet limit</strong> with its <strong>recommended operating cutoff</strong>. For LiFePO4 (LFP), cells have an extremely flat open-circuit voltage (OCV) plateau between 3.20 V and 3.35 V. Setting cell balancing below 3.40 V often causes top-balance drift because cell voltage differences on the flat plateau do not reliably represent true SOC differences.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            In practice, BMS system engineers separate three tiers: <strong>recommended charge/discharge limits</strong> (communicated to the inverter/PCS via CAN/RS485), <strong>balance-start voltage</strong> (typically 3.40–3.45 V/cell on LFP), and <strong>hard OVP/UVP hardware protection</strong> (3.65 V / 2.50 V/cell) as the final safety barrier.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">
+            2. Pre-Charge Resistor Physics: Why Inverters Blow MOSFETs &amp; Weld Contactors
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Grid-tie and off-grid inverters contain large DC-link capacitor banks (typically 2,000 µF to 10,000+ µF). Closing a main DC contactor or MOSFET bank directly into an uncharged capacitor creates a dead short for milliseconds, generating hundreds or thousands of amps of inrush current that welds contactor contacts or triggers BMS short-circuit lockouts.
+          </p>
+          <div class="mt-4 rounded-xl bg-slate-900 p-4 font-mono text-xs text-slate-100 overflow-x-auto space-y-1.5">
+            <p class="text-blue-300"># Core RC Pre-Charge Equations Used Above</p>
+            <p>Time constant:          τ = R × C</p>
+            <p>95% Bus Voltage Time:   t_95% = 3 × R × C   ⇒   R_time = t_95% / (3 × C)</p>
+            <p>Inrush Current Limit:   R_inrush = V_bus / I_max</p>
+            <p>Minimum Resistance:     R_min = max(R_time, R_inrush)</p>
+            <p>Single-Pulse Energy:    E_pulse = 0.5 × C × V_bus²   (Joules)</p>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slate-600">
+            <strong>Critical BMS Rule:</strong> Notice that the total energy dissipated in the pre-charge resistor during one full charge cycle equals <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">½ C V²</code> — completely independent of the resistor value! Always verify that your chosen wirewound or aluminum-housed resistor's datasheet <em>single-pulse energy rating</em> exceeds <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">E_pulse</code> with margin, and enforce a BMS pre-charge timeout fault so a shorted DC bus cannot overheat the resistor.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">
+            3. DC Overcurrent Protection &amp; HV Safety Thresholds
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Continuous battery circuits are typically sized with at least a <strong>125% continuous-duty factor</strong> to avoid nuisance thermal fuse trips. Equally critical is the <strong>DC voltage rating and interrupting capacity (AIC)</strong>: an AC-rated breaker or automotive ANL fuse can sustain a lethal plasma arc when interrupting a 48 V or 800 V lithium battery short circuit.
+          </p>
+          <ul class="mt-3 list-disc pl-5 space-y-1.5 text-sm text-slate-600">
+            <li><strong>≤ 60 V DC (LV / SELV):</strong> Use high-AIC Class T or properly DC-rated MEGA fuses close to the positive terminal.</li>
+            <li><strong>&gt; 60 V to 1000 V DC (HV):</strong> Contactor-based BMS with high-speed semiconductor fuses (aR/gR), Insulation Monitoring Device (IMD), and HVIL loop.</li>
+            <li><strong>&gt; 1000 V to 1500 V DC (Utility BESS):</strong> 1500 V DC rated switchgear/fuses and reinforced IEC 62619 / UL 1973 creepage and clearance spacing.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Sidebar Phase 2 Conversion Card -->
+      <aside class="space-y-6 lg:col-span-4">
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-6">
+          <span class="rounded bg-blue-600 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
+            Free Buyer Resource
+          </span>
+          <h3 class="mt-3 text-lg font-bold text-slate-900">
+            Sourcing Battery Packs or ESS Hardware?
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            We are publishing our plain-English <strong>UL 1973 vs. IEC 62619 Spec Audit Checklist</strong> — showing small integrators and buyers how to verify supplier BMS safety claims, test summaries, and EU Battery Passport readiness.
+          </p>
+          <form class="mt-4 space-y-2.5" data-tool-waitlist>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="work@company.com"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            />
+            <button
+              type="submit"
+              class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              Send Me the Checklist
+            </button>
+          </form>
+          <p class="mt-2 hidden text-xs font-medium text-emerald-700" data-tool-waitlist-msg>
+            Thanks! Preview mode captured locally — connect Formspree / Buttondown in README.md to receive live emails.
+          </p>
+          <div class="mt-4 border-t border-blue-200/80 pt-3">
+            <a href="/standards" class="text-xs font-semibold text-blue-700 hover:text-blue-900">
+              Preview Standards &amp; Technical Audit Hub &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h3 class="text-sm font-bold text-slate-900">Quick FAQ</h3>
+          <dl class="mt-3 space-y-3.5 text-xs leading-relaxed">
+            <div>
+              <dt class="font-semibold text-slate-800">Why does pre-charge default to OVP voltage?</dt>
+              <dd class="mt-1 text-slate-600">
+                Sizing at worst-case fully charged voltage ensures your peak inrush current and pulse energy (½CV²) never exceed resistor limits right after a full charge.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-slate-800">Does pack IR include busbars and MOSFETs?</dt>
+              <dd class="mt-1 text-slate-600">
+                No — the displayed pack IR is cell-only (`Ns × R_cell / Np`). Add weld/busbar, contactor/MOSFET, fuse, and cable resistance for total system impedance.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-slate-800">Can I paste the output into a supplier RFQ?</dt>
+              <dd class="mt-1 text-slate-600">
+                Yes — use the blue "Copy Engineering Summary" button above to copy a clean plain-text block ready for email or documentation.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.querySelector('[data-tool-waitlist]');
+    const msg = document.querySelector('[data-tool-waitlist-msg]');
+    if (form && msg) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        msg.classList.remove('hidden');
+        (form as HTMLFormElement).reset();
+      });
+    }
+  </script>
+</BaseLayout>
